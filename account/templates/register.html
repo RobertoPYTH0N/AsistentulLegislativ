@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load static %}
+{% block main %}
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  #corpmare {
+    background-color: white;
+    width: 90%;
+    margin: 2% auto;
+    padding: 2%;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  #textinregistrare {
+    font-size: x-large;
+    color: rgba(10,43,76,255);
+    font-family: 'Montserrat';
+    margin-bottom: 1rem;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    width: 100%;
+  }
+
+  #intreg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .col-form {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  label {
+    font-family: 'Montserrat';
+    font-size: 0.95rem;
+    margin-top: 1rem;
+    display: block;
+  }
+
+  input,
+  select {
+    width: 100%;
+    font-family: 'Montserrat';
+    font-size: 1rem;
+    background-color: rgba(231,240,254,255);
+    border: 2px solid rgba(44,78,126,0.2);
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 5px;
+  }
+
+  #button {
+    font-family: 'Montserrat';
+    font-size: medium;
+    background-color: rgba(44,78,126,255);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+  }
+
+  #button:hover {
+    background-color: rgba(10,43,76,255);
+  }
+
+  #textinstructiuni {
+    font-family: 'Montserrat';
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    #intreg {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<div id="corpmare">
+  <div id="textinregistrare">Crează un cont</div>
+  <form method="post">
+    {% csrf_token %}
+    <div id="intreg">
+      <div class="col-form">
+        <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+        {{ form.email }}
+
+        <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+        {{ form.username }}
+
+        <label for="{{ form.nume_prenume.id_for_label }}">{{ form.nume_prenume.label }}</label>
+        {{ form.nume_prenume }}
+
+        <label for="{{ form.statut.id_for_label }}">{{ form.statut.label }}</label>
+        {{ form.statut }}
+      </div>
+
+      <div class="col-form">
+        <label for="{{ form.institutie.id_for_label }}">{{ form.institutie.label }}</label>
+        {{ form.institutie }}
+
+        <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+        {{ form.password }}
+
+        <label for="{{ form.confirm_password.id_for_label }}">{{ form.confirm_password.label }}</label>
+        {{ form.confirm_password }}
+
+        <div id="textinstructiuni">
+          *Dacă nu ești bugetar, lasă câmpul „Instituție” necompletat!
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" id="button">Înregistrează-te</button>
+  </form>
+</div>
+
+{% if show_alert %}
+<script>
+  alert("Înregistrarea ta a fost reușită! Contul tău va fi activat din oficiu în maxim 48h, termen după care poți utiliza contul!");
+  window.location.href = "{% url 'login' %}";
+</script>
+{% endif %}
+
+{% endblock main %}
