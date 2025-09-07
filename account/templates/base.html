@@ -2,10 +2,10 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Aplicație Legislativă{% endblock %}</title>
-  <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -22,7 +22,6 @@
       flex-direction: column;
     }
 
-    /* Navbar */
     #navbar {
       background-color: white;
       display: flex;
@@ -67,11 +66,10 @@
       color: white;
     }
 
-    /* Changed dropdown-content position to show on left of button */
     .dropdown-content {
       display: none;
       position: absolute;
-      right: 100%;  /* aligns right edge of dropdown to left edge of button */
+      right: 100%;
       top: 0;
       background-color: white;
       min-width: 200px;
@@ -97,14 +95,12 @@
       display: block;
     }
 
-    /* Main */
     main {
       flex: 1;
       padding: 2rem 3%;
       width: 100%;
     }
 
-    /* Footer */
     footer {
       background-color: rgba(10, 43, 76, 255);
       color: white;
@@ -129,17 +125,28 @@
 </head>
 <body>
   <header id="navbar">
-    <a href="{% url 'login' %}" id="logo2">
+    {% with redirect_url=user.is_authenticated|yesno:'home,login' %}
+    <a href="{% url redirect_url %}" id="logo2">
       <img src="{% static 'logo.png' %}" id="logo" alt="Logo" />
     </a>
+    {% endwith %}
     <div class="dropdown">
-      <button class="dropbtn">☰</button>
-      <div class="dropdown-content">
-        <a href="#">Despre noi</a>
-        <a href="{% url 'register' %}">Creează un cont</a>
-        <a href="#">Cum funcționează?</a>
-      </div>
-    </div>
+  <button class="dropbtn">☰</button>
+  <div class="dropdown-content">
+    <a href="{% url 'desprenoi' %}">Despre noi</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'legi_salvate' %}">Legi salvate</a>
+      <a href="{% url 'utilizare' %}">Cum funcționează?</a>
+      <form action="{% url 'logout' %}" method="post" style="margin: 0; padding: 0 1rem;">
+        {% csrf_token %}
+        <button type="submit" id="butondelogare" style="background:none; border:none; color:#333; font-size:14px; cursor:pointer; padding: 12px 0;">Deloghează-te</button>
+      </form>
+    {% else %}
+      <a href="{% url 'register' %}">Creează un cont</a>
+      <a href="{% url 'utilizare' %}">Cum funcționează?</a>
+    {% endif %}
+  </div>
+</div>
   </header>
 
   <main>

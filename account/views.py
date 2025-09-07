@@ -41,6 +41,7 @@ def logout_view(request):
     logout(request)
     return redirect('login')
 
+@login_required
 def cautare_legislatie(request):
     legi = Lege.objects.filter(in_vigoare='da')
 
@@ -49,6 +50,7 @@ def cautare_legislatie(request):
     autoritate = request.GET.get('autoritate_emitenta')
     uat = request.GET.get('uat')
     adoptat = request.GET.get('adoptat_de')
+    domeniu = request.GET.get('domeniu')
     legi = legi.order_by('denumire')
 
     if denumire:
@@ -61,11 +63,14 @@ def cautare_legislatie(request):
         legi = legi.filter(uat=uat)
     if adoptat:
         legi = legi.filter(adoptat_de=adoptat)
+    if domeniu:
+        legi = legi.filter(domeniu=domeniu)
 
     context = {
         'legi': legi,
         'distinct_autoritati': Lege.objects.values_list('autoritate_emitenta', flat=True).distinct(),
         'distinct_uat': Lege.objects.values_list('uat', flat=True).distinct(),
+        'distinct_domeniu': Lege.objects.values_list('domeniu', flat=True).distinct(),
     }
 
     return render(request, 'acasa.html', context)
@@ -122,3 +127,9 @@ def sterge_lege_salvata(request, lege_id):
     salvare = get_object_or_404(LegeSalvata, user=request.user, lege_id=lege_id)
     salvare.delete()
     return redirect('legi_salvate')
+
+def utilizare(request):
+    return render(request, 'utilizare.html')
+
+def desprenoi(request):
+    return render(request, 'desprenoi.html')

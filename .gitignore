@@ -1,0 +1,47 @@
+# 🐍 Fișiere generate de Python
+*.py[cod]
+__pycache__/
+*.pyo
+*.pyd
+
+# 📁 Mediu virtual (venv)
+venv/
+ENV/
+env/
+.venv/
+
+# 🔐 Fișiere cu date sensibile
+.env
+*.env
+
+# 🧪 Fișiere temporare de test
+coverage/
+htmlcov/
+.tox/
+.nox/
+.pytest_cache/
+
+# ⚙️ Fișiere Django generate automat
+db.sqlite3
+staticfiles/
+media/
+
+# 📦 Fișiere de pachete și dependințe
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# 💻 Fișiere editori de cod (VSCode, PyCharm etc.)
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# 🧼 Alte fișiere temporare
+*.log
+*.bak
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+{% block main %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">   
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despre noi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+
+
+    <style>
+
+        #corpmare {
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin: 2% auto;
+            width: 90%;
+            border-radius: 12px;
+            padding: 2rem;
+            gap: 1.5rem;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        #textmare {
+            font-size: 1.5rem;
+            color: rgba(10, 43, 76, 1);
+            margin-bottom: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        #textmic {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333333;
+            text-align: justify;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        #textmic ol {
+            margin-top: 1rem;
+            padding-left: 1.2rem;
+        }
+
+        #textmic li {
+            margin-bottom: 0.6rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="corpmare">
+        <div id="textmare">Despre noi</div>
+        <div id="textmic">
+            <p>
+                Acest proiect constă într-o platformă digitală user-friendly, concepută pentru a sprijini atât funcționarii publici, cât și cetățenii în accesarea rapidă și eficientă a legislației naționale actualizate. Interfața platformei a fost apreciată de reprezentanți ai unor instituții centrale pentru claritatea și ușurința în utilizare.
+            </p>
+            <p>
+                Totuși, în forma actuală, proiectul nu este viabil din punct de vedere tehnic și financiar, întrucât accesarea directă a bazei de date legislative din cadrul Monitorului Oficial implică costuri semnificative.
+            </p>
+            <p>
+                Funcționalitățile platformei includ:
+            </p>
+            <ol>
+                <li>Autentificare securizată (login);</li>
+                <li>Căutare avansată a legislației pe baza unor filtre specifice (domeniu, an, instituție emitentă etc.);</li>
+                <li>Posibilitatea de a salva actele normative utilizate frecvent într-o listă personalizată;</li>
+                <li>Vizualizarea versiunilor anterioare ale actelor legislative, înainte de revizuiri sau modificări;</li>
+                <li>Explicații clare ale termenilor juridici de specialitate;</li>
+                <li>Legături rapide către acte normative conexe.</li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

@@ -16,6 +16,6 @@ admin.site.register(Account, AccountAdmin)
 
 @admin.register(Lege)
 class LegeAdmin(admin.ModelAdmin):
-    list_display = ('denumire', 'data_intrarii_in_vigoare', 'autoritate_emitenta', 'adoptat_de')
+    list_display = ('denumire', 'data_intrarii_in_vigoare', 'autoritate_emitenta', 'adoptat_de', 'domeniu')
     list_filter = ('adoptat_de', 'autoritate_emitenta')
     search_fields = ('denumire', 'continut', 'uat')

@@ -25,11 +25,13 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('acasa', views.cautare_legislatie, name='home'),
     path('register/', views.register_view, name='register'),
-    path('login', views.login_view, name='login'),
+    path('', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
     path('lege/<int:pk>/', views.detalii_lege, name='detalii_lege'),
     path('salveaza_lege/<int:lege_id>/', views.salveaza_lege, name='salveaza_lege'),
     path('legi-salvate/', views.legi_salvate, name='legi_salvate'),
     path('sterge-lege/<int:lege_id>/', views.sterge_lege_salvata, name='sterge_lege_salvata'),
+    path('utilizare', views.utilizare, name='utilizare'),
+    path('desprenoi', views.desprenoi, name='desprenoi'),
     
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

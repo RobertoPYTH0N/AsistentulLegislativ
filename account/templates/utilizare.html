@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load static %}
+{% block main %}
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Despre noi</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  <style>
+    #corpmare {
+      background-color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin: 2% auto;
+      width: 90%;
+      border-radius: 12px;
+      padding: 2rem;
+      gap: 2rem;
+      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .mySlides {
+      display: none;
+    }
+
+    #textmare {
+      font-size: x-large;
+      color: rgba(10,43,76,255);
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 1rem;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+
+    .nav-buttons button {
+      padding: 8px 16px;
+      border-radius: 4px;
+      background-color: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-buttons button:hover {
+      background-color: rgba(10,43,76,255);
+    }
+
+    img {
+      border-radius: 8px;
+    }
+
+    
+  </style>
+</head>
+<body>
+  <div id="corpmare">
+    <h2 id="textmare">Instrucțiuni de utilizare</h2>
+
+    <div class="w3-content w3-display-container">
+      <div class="mySlides">
+        <img src="{% static 'pasul1.png' %}" style="width:100%">
+      </div>
+
+      <div class="mySlides">
+        <img src="{% static 'pasul2.png' %}" style="width:100%">
+      </div>
+
+      <div class="mySlides">
+        <img src="{% static 'pasul34.png' %}" style="width:100%">
+      </div>
+
+      <div class="mySlides">
+        <img src="{% static 'pasul5.png' %}" style="width:100%">
+      </div>
+
+      <div class="nav-buttons">
+        <button onclick="plusDivs(-1)" aria-label="Imagine anterioară">&#10094; Înapoi</button>
+        <button onclick="plusDivs(1)" aria-label="Imagine următoare">Înainte &#10095;</button>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script>
+  let slideIndex = 1;
+  showDivs(slideIndex);
+
+  function plusDivs(n) {
+    showDivs(slideIndex += n);
+  }
+
+  function showDivs(n) {
+    const x = document.getElementsByClassName("mySlides");
+    if (n > x.length) { slideIndex = 1; }
+    if (n < 1) { slideIndex = x.length; }
+    for (let i = 0; i < x.length; i++) {
+      x[i].style.display = "none";
+    }
+    x[slideIndex - 1].style.display = "block";
+  }
+</script>
+{% endblock main %}
+
+</html>
+

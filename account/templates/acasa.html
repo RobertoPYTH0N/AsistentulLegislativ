@@ -1,4 +1,4 @@
-{% extends "base2.html" %}
+{% extends "base.html" %}
 {% load static %}
 {% block main %}
 
@@ -135,6 +135,12 @@
                 <option value="">-- Central sau local --</option>
                 <option value="central" {% if request.GET.adoptat_de == "central" %}selected{% endif %}>Central</option>
                 <option value="local" {% if request.GET.adoptat_de == "local" %}selected{% endif %}>Local</option>
+            </select>
+            <select name="domeniu">
+                <option value="">-- Orice domeniu --</option>
+                {% for g in distinct_domeniu %}
+                    <option value="{{ g }}" {% if request.GET.domeniu_activitate == g %}selected{% endif %}>{{ g }}</option>
+                {% endfor %}
             </select>
         </div>
 
